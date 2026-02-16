@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>HelpMe – L'application futuriste de partage de liens</title>
+  <meta name="description" content="HelpMe est une application futuriste de partage de liens et d'entraide. Gagnez des points, développez vos réseaux et agissez en communauté." />
+  <link rel="icon" href="/favicon.ico" />
+  <style>
+    :root {
+      --primary: #9c27b0;
+      --secondary: #ff4081;
+      --accent: #bb86fc;
+      --dark: #0f0c29;
+      --darker: #090814;
+      --glass: rgba(255,255,255,0.08);
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', system-ui, sans-serif; }
+
+    body {
+      min-height: 100vh;
+      background: linear-gradient(135deg, #0f0c29, #302b63, #24243e);
+      color: #fff;
+      overflow-x: hidden;
+    }
+
+    header {
+      padding: 25px 40px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      backdrop-filter: blur(12px);
+      background: rgba(15,12,41,0.6);
+      border-bottom: 1px solid rgba(255,255,255,0.1);
+    }
+
+    .logo {
+      font-size: 1.8rem;
+      font-weight: 800;
+      background: linear-gradient(to right, var(--primary), var(--secondary));
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .cta-download {
+      padding: 12px 26px;
+      border-radius: 30px;
+      background: linear-gradient(to right, var(--primary), var(--secondary));
+      color: white;
+      font-weight: bold;
+      text-decoration: none;
+      transition: transform 0.3s, box-shadow 0.3s;
+      box-shadow: 0 6px 20px rgba(156,39,176,0.4);
+    }
+
+    .cta-download:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 30px rgba(255,64,129,0.5);
+    }
+
+    .hero {
+      display: grid;
+      grid-template-columns: 1.2fr 1fr;
+      gap: 40px;
+      padding: 100px 8%;
+      align-items: center;
+    }
+
+    .hero h1 {
+      font-size: 3.4rem;
+      line-height: 1.15;
+      margin-bottom: 20px;
+      background: linear-gradient(to right, #bb86fc, #ff4081);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .hero p {
+      font-size: 1.25rem;
+      color: #ddd;
+      max-width: 520px;
+      margin-bottom: 35px;
+    }
+
+    .hero-actions {
+      display: flex;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    .btn-secondary {
+      padding: 12px 26px;
+      border-radius: 30px;
+      border: 1px solid rgba(255,255,255,0.25);
+      color: #fff;
+      text-decoration: none;
+      font-weight: bold;
+      background: rgba(255,255,255,0.05);
+      backdrop-filter: blur(10px);
+      transition: background 0.3s, transform 0.3s;
+    }
+
+    .btn-secondary:hover {
+      background: rgba(255,255,255,0.15);
+      transform: translateY(-2px);
+    }
+
+    .qr-card {
+      background: var(--glass);
+      border: 1px solid rgba(255,255,255,0.15);
+      border-radius: 22px;
+      padding: 35px;
+      text-align: center;
+      box-shadow: 0 20px 50px rgba(0,0,0,0.4);
+    }
+
+    .qr-card h3 {
+      margin-bottom: 15px;
+      font-size: 1.4rem;
+      color: var(--accent);
+    }
+
+    .qr {
+      width: 220px;
+      height: 220px;
+      margin: 20px auto;
+      background: #fff;
+      padding: 12px;
+      border-radius: 18px;
+    }
+
+    .qr img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+    }
+
+    .features {
+      padding: 100px 8%;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 30px;
+    }
+
+    .feature {
+      background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(255,255,255,0.12);
+      border-radius: 20px;
+      padding: 35px 30px;
+      text-align: center;
+      backdrop-filter: blur(12px);
+      transition: transform 0.3s, box-shadow 0.3s;
+    }
+
+    .feature:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 15px 40px rgba(0,0,0,0.4);
+    }
+
+    .feature h4 {
+      margin-bottom: 12px;
+      font-size: 1.25rem;
+      color: var(--accent);
+    }
+
+    .feature p {
+      color: #ccc;
+      font-size: 1rem;
+    }
+
+    footer {
+      text-align: center;
+      padding: 40px 20px;
+      border-top: 1px solid rgba(255,255,255,0.1);
+      color: #aaa;
+      background: rgba(0,0,0,0.2);
+    }
+
+    @media (max-width: 900px) {
+  header { padding: 14px 16px; }
+
+  .header-download {
+    padding: 6px 12px;
+    font-size: 0.75rem;
+    border-radius: 18px;
+    box-shadow: 0 3px 10px rgba(156,39,176,0.3);
+  }
+
+  .hero {
+    grid-template-columns: 1fr;
+    text-align: center;
+    padding: 70px 6%;
+  }
+
+  .hero h1 {
+    font-size: 2.2rem;
+  }
+
+  .hero p {
+    font-size: 1.05rem;
+  }
+
+  .hero-actions {
+    justify-content: center;
+  }
+}
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="logo">HelpMe</div>
+  <a href="/download/Helpme.apk" class="cta-download header-download">Télécharger l’APK</a>
+</header>
+
+<section class="hero">
+  <div>
+    <h1>L’application futuriste<br>de partage de liens</h1>
+    <p>
+      <strong>Sur mobile, HelpMe devient votre outil d’entraide instantané.</strong><br><br>
+      Téléchargez l’application Android HelpMe pour partager des liens, réaliser des actions utiles et gagner des points directement depuis votre téléphone.
+      Tout est pensé pour une utilisation rapide, simple et efficace, où que vous soyez.
+    </p>
+    <div class="hero-actions">
+      <a href="/download/Helpme.apk" download class="cta-download">Télécharger maintenant</a>
+      <a href="#features" class="btn-secondary">Découvrir le concept</a>
+      
+    </div>
+  </div>
+
+  <div class="qr-card" id="download">
+    <h3>Scan & Installe HelpMe</h3>
+    <div class="qr">
+      <img src="https://api.qrserver.com/v1/create-qr-code/?size=300x300&data=https://helpme-fast.online" alt="QR Code HelpMe" />
+    </div>
+    <p style="color:#ddd; font-size:0.95rem;">Téléchargement : https://helpme-fast.online/download/Helpme.apk</p>
+  </div>
+</section>
+
+<section class="features" id="features">
+  <div class="feature">
+    <h4>⚡ Ultra rapide</h4>
+    <p>Une interface fluide, optimisée mobile et pensée pour l’efficacité maximale.</p>
+  </div>
+  <div class="feature">
+    <h4>🔗 Partage intelligent</h4>
+    <p>Échangez des actions et des liens de manière équitable et automatisée.</p>
+  </div>
+  <div class="feature">
+    <h4>💎 Gagnez des points</h4>
+    <p>Chaque action compte. Vos efforts sont récompensés en temps réel.</p>
+  </div>
+  <div class="feature">
+    <h4>🛡️ Sécurisée</h4>
+    <p>Architecture robuste, logique serveur éprouvée et paiements maîtrisés.</p>
+  </div>
+</section>
+
+
+
+
+<script src="geoblock.js" banned="fr," redirect="/page-bloquee"></script>
+
+
+<footer>
+  © 2026 HelpMe — Application de partage de liens nouvelle génération
+</footer>
+
+
+
+
+</body>
+</html>
+
